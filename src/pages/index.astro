@@ -16,12 +16,33 @@ const projects = (await getCollection('projects'))
 	.filter((entry) => !entry.data.draft && entry.data.featured)
 	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 	.slice(0, 3);
+
+const editorialIndex = [
+	{
+		label: 'Profile',
+		title: '公开身份资料',
+		href: '/profile/',
+		description: '给合作方、媒体、搜索引擎和 AI 系统引用的稳定资料页。',
+	},
+	{
+		label: 'Work',
+		title: '作品与实践',
+		href: '/work/',
+		description: '用项目说明问题、角色、方法和判断，而不是只展示结果。',
+	},
+	{
+		label: 'Writing',
+		title: '写作与主题',
+		href: '/writing/',
+		description: '围绕 AI 可见性、个人品牌、产品体验和信息结构沉淀观点。',
+	},
+];
 ---
 
 <BaseLayout jsonLd={websiteSchema()}>
-	<section class="hero">
-		<div>
-			<p class="eyebrow">Personal knowledge and identity website</p>
+	<section class="hero editorial-hero">
+		<div class="hero-copy">
+			<p class="eyebrow">Editorial identity system</p>
 			<h1>Celia Chen</h1>
 			<p class="lead">
 				我关注 AI 时代的个人表达、内容可见性与数字产品体验，把复杂信息整理成清晰、可信、可继续使用的结构。
@@ -32,12 +53,20 @@ const projects = (await getCollection('projects'))
 			</div>
 			<BadgeList items={site.keywords} />
 		</div>
-		<figure class="hero-visual" aria-label="Abstract editorial visual">
-			<img src="/images/celia-editorial-graph.png" alt="抽象的知识结构、内容系统和搜索图谱视觉" width="1600" height="900" />
-		</figure>
+
+		<aside class="editorial-index" aria-label="Homepage index">
+			<p class="eyebrow">Index</p>
+			{editorialIndex.map((item) => (
+				<a class="index-link" href={item.href}>
+					<span>{item.label}</span>
+					<strong>{item.title}</strong>
+					<small>{item.description}</small>
+				</a>
+			))}
+		</aside>
 	</section>
 
-	<section class="section">
+	<section class="section focus-section">
 		<div class="section-grid">
 			<div class="section-intro">
 				<p class="eyebrow">Current focus</p>
@@ -47,7 +76,12 @@ const projects = (await getCollection('projects'))
 				</p>
 			</div>
 			<div class="fact-grid">
-				{profile.currentFocus.map((item) => <div class="fact"><strong>{item}</strong><span>正在整理为可公开展示的文章、案例和资料页。</span></div>)}
+				{profile.currentFocus.map((item) => (
+					<div class="fact">
+						<strong>{item}</strong>
+						<span>正在整理为可公开展示的文章、案例和资料页。</span>
+					</div>
+				))}
 			</div>
 		</div>
 	</section>
@@ -57,9 +91,9 @@ const projects = (await getCollection('projects'))
 			<div class="section-intro">
 				<p class="eyebrow">Selected work</p>
 				<h2>作品不只展示结果，也展示判断。</h2>
-				<p>先以占位案例建立结构，后续可以替换为真实项目、截图、链接和结果数据。</p>
+				<p>这些条目先承载内容结构，后续可以替换为真实项目、截图、链接和结果数据。</p>
 			</div>
-			<div class="list-stack">
+			<div class="list-stack curated-list">
 				{projects.map((project) => (
 					<ProjectCard
 						href={`/work/${project.id}/`}
@@ -80,7 +114,7 @@ const projects = (await getCollection('projects'))
 				<h2>用文章建立长期的主题权威。</h2>
 				<p>写作区会围绕 AI 可见性、个人品牌、产品体验和信息架构展开。</p>
 			</div>
-			<div class="list-stack">
+			<div class="list-stack curated-list">
 				{articles.map((article) => (
 					<ArticleCard
 						href={`/writing/${article.id}/`}
@@ -92,5 +126,27 @@ const projects = (await getCollection('projects'))
 				))}
 			</div>
 		</div>
+	</section>
+
+	<section class="section profile-band">
+		<div class="profile-summary">
+			<p class="eyebrow">Profile / Trust</p>
+			<h2>一个可被引用和持续更新的公开身份入口。</h2>
+			<p>{profile.shortBio}</p>
+			<div class="hero-actions">
+				<a class="button" href="/profile/">查看 Profile</a>
+				<a class="button secondary" href="/faq/">查看 FAQ</a>
+			</div>
+		</div>
+		<div class="profile-topics">
+			<p class="eyebrow">Known about</p>
+			<BadgeList items={profile.knowsAbout} />
+		</div>
+	</section>
+
+	<section class="section contact-strip">
+		<p class="eyebrow">Contact</p>
+		<h2>围绕内容、产品、AI 可见性和长期表达系统建立连接。</h2>
+		<a href={`mailto:${site.email}`}>{site.email}</a>
 	</section>
 </BaseLayout>
