@@ -1,0 +1,20 @@
+---
+type Props = {
+	href: string;
+	title: string;
+	description: string;
+	date: Date;
+	tags?: string[];
+};
+
+const { href, title, description, date, tags = [] } = Astro.props;
+---
+
+<article class="list-card">
+	<a href={href}>
+		<span class="eyebrow">{date.toLocaleDateString('zh-CN')}</span>
+		<h3>{title}</h3>
+		<p>{description}</p>
+		{tags.length > 0 && <small>{tags.join(' / ')}</small>}
+	</a>
+</article>

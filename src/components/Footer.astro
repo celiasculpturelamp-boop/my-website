@@ -1,0 +1,15 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="site-footer">
+	<div>
+		<strong>{site.name}</strong>
+		<p>个人知识、作品和公开身份入口。</p>
+	</div>
+	<nav aria-label="Footer navigation">
+		{site.navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+		<a href="/llms.txt">llms.txt</a>
+		<a href="/sitemap-index.xml">Sitemap</a>
+	</nav>
+</footer>

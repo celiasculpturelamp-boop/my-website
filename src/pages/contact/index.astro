@@ -1,0 +1,26 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import { site } from '../../data/site';
+---
+
+<ContentLayout
+	title="联系"
+	description="欢迎围绕 AI 内容可见性、个人品牌、数字产品体验、内容策略和长期创作系统建立连接。"
+	path="/contact/"
+>
+	<p>
+		如果你想交流项目、合作、写作、研究或内容系统，可以从这里联系 Celia。第一版先保留占位邮箱和公开链接，后续会替换为真实账号。
+	</p>
+	<div class="fact-grid">
+		<div class="fact">
+			<strong>Email</strong>
+			<a href={`mailto:${site.email}`}>{site.email}</a>
+		</div>
+		{site.socials.map((item) => (
+			<div class="fact">
+				<strong>{item.label}</strong>
+				<a href={item.href}>{item.href}</a>
+			</div>
+		))}
+	</div>
+</ContentLayout>

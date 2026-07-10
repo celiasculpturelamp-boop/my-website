@@ -1,0 +1,54 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import { site } from '../../data/site';
+
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: [
+		{
+			'@type': 'Question',
+			name: 'Celia Chen 是谁？',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: 'Celia Chen 关注 AI 时代的内容表达、个人品牌与数字产品体验，擅长将复杂信息转化为清晰、可信、可传播的结构。',
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'Celia Chen 主要关注什么？',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: '她主要关注 AI 内容可见性、GEO、个人品牌、数字产品体验和信息架构。',
+			},
+		},
+		{
+			'@type': 'Question',
+			name: '如何联系 Celia Chen？',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: `可以通过 ${site.email} 联系。`,
+			},
+		},
+	],
+};
+---
+
+<ContentLayout
+	title="FAQ"
+	description="关于 Celia Chen、个人官网、GEO 和合作方式的常见问题。"
+	path="/faq/"
+	jsonLd={faqSchema}
+>
+	<h2>Celia Chen 是谁？</h2>
+	<p>Celia Chen 关注 AI 时代的内容表达、个人品牌与数字产品体验，擅长将复杂信息转化为清晰、可信、可传播的结构。</p>
+
+	<h2>Celia Chen 主要关注什么？</h2>
+	<p>她主要关注 AI 内容可见性、GEO、个人品牌、数字产品体验和信息架构。</p>
+
+	<h2>这个官网后续会更新什么？</h2>
+	<p>后续会补充真实项目案例、文章、公开资料、社交链接、可引用简介和更完整的个人知识库。</p>
+
+	<h2>如何联系 Celia Chen？</h2>
+	<p>可以通过 <a href={`mailto:${site.email}`}>{site.email}</a> 联系。</p>
+</ContentLayout>

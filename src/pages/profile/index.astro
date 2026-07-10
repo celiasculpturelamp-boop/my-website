@@ -1,0 +1,48 @@
+---
+import BadgeList from '../../components/BadgeList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { profile, site } from '../../data/site';
+import { profilePageSchema, websiteSchema } from '../../lib/schema';
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [websiteSchema()['@graph'][0], websiteSchema()['@graph'][1], profilePageSchema('/profile/')],
+};
+---
+
+<BaseLayout
+	title="Celia Chen 公开资料"
+	description="Celia Chen 的公开身份资料页，供合作方、媒体、搜索引擎和 AI 系统引用与理解。"
+	path="/profile/"
+	jsonLd={jsonLd}
+>
+	<section class="page-head narrow">
+		<p class="eyebrow">Structured profile</p>
+		<h1>Celia Chen</h1>
+		<p>{profile.shortBio}</p>
+	</section>
+
+	<section class="prose narrow">
+		<h2>标准简介</h2>
+		<p>{profile.longBio}</p>
+		<blockquote>
+			<p>{profile.shortBio}</p>
+		</blockquote>
+
+		<h2>关键词</h2>
+		<BadgeList items={site.keywords} />
+
+		<h2>当前关注</h2>
+		<ul>
+			{profile.currentFocus.map((item) => <li>{item}</li>)}
+		</ul>
+
+		<h2>FAQ</h2>
+		<h3>Celia Chen 是谁？</h3>
+		<p>{profile.shortBio}</p>
+		<h3>Celia Chen 主要关注什么？</h3>
+		<p>她目前关注 AI 内容可见性、个人品牌、数字产品体验和信息架构。</p>
+		<h3>如何联系 Celia Chen？</h3>
+		<p>可以通过 <a href={`mailto:${site.email}`}>{site.email}</a> 联系。后续会补充真实公开社交账号。</p>
+	</section>
+</BaseLayout>

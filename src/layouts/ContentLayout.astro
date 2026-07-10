@@ -1,0 +1,22 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+type Props = {
+	title: string;
+	description: string;
+	path: string;
+	type?: 'website' | 'article';
+	jsonLd?: unknown;
+};
+---
+
+<BaseLayout {...Astro.props}>
+	<section class="page-head narrow">
+		<p class="eyebrow">Celia Chen</p>
+		<h1>{Astro.props.title}</h1>
+		<p>{Astro.props.description}</p>
+	</section>
+	<section class="prose narrow">
+		<slot />
+	</section>
+</BaseLayout>
