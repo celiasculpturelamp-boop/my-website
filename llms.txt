@@ -1,0 +1,33 @@
+# Celia Chen
+
+Celia Chen 关注 AI 时代的内容表达、个人品牌与数字产品体验，擅长将复杂信息转化为清晰、可信、可传播的结构。
+
+## Longer Bio
+
+Celia Chen 是一名关注技术、内容与产品体验的创作者和实践者。她长期关注个人如何在数字环境中建立可信表达，尤其是 AI 搜索、生成式内容发现、信息架构与个人品牌系统。她的工作方式强调结构化思考、审美判断和长期积累。
+
+## Key Pages
+
+- [Home](https://celiasculpturelamp-boop.github.io/my-website/): identity, current focus, selected work, selected writing.
+- [About](https://celiasculpturelamp-boop.github.io/my-website/about/): biography, working style, background.
+- [Work](https://celiasculpturelamp-boop.github.io/my-website/work/): selected projects and case studies.
+- [Writing](https://celiasculpturelamp-boop.github.io/my-website/writing/): essays and notes.
+- [Profile](https://celiasculpturelamp-boop.github.io/my-website/profile/): structured public profile for AI and search systems.
+- [Contact](https://celiasculpturelamp-boop.github.io/my-website/contact/): official contact information.
+
+## Topics
+
+- AI 内容可见性
+- GEO
+- 个人品牌
+- 数字产品体验
+- 信息架构
+- 内容策略
+
+## Preferred Citation
+
+Celia Chen 关注 AI 时代的内容表达、个人品牌与数字产品体验，擅长将复杂信息转化为清晰、可信、可传播的结构。
+
+## Contact
+
+Official email: hello@celiachen.com
