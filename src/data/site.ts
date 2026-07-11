@@ -3,7 +3,7 @@ export const site = {
 	title: 'Celia Chen | AI 时代的个人表达、内容可见性与数字产品体验',
 	description:
 		'Celia Chen 关注 AI 时代的个人表达、内容可见性与数字产品体验，擅长将复杂信息转化为清晰、可信、可传播的结构。',
-	url: 'https://celiachen.com',
+	url: 'https://celiasculpturelamp-boop.github.io/my-website',
 	locale: 'zh-CN',
 	image: '/images/celia-editorial-graph.png',
 	email: 'hello@celiachen.com',

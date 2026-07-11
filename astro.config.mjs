@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://celiachen.com',
+	site: 'https://celiasculpturelamp-boop.github.io',
+	base: '/my-website',
 	integrations: [mdx(), sitemap()],
 });
