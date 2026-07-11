@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import { withBase } from '../lib/paths';
 ---
 
 <footer class="site-footer">
@@ -8,8 +9,8 @@ import { site } from '../data/site';
 		<p>个人知识、作品和公开身份入口。</p>
 	</div>
 	<nav aria-label="Footer navigation">
-		{site.navigation.map((item) => <a href={item.href}>{item.label}</a>)}
-		<a href="/llms.txt">llms.txt</a>
-		<a href="/sitemap-index.xml">Sitemap</a>
+		{site.navigation.map((item) => <a href={withBase(item.href)}>{item.label}</a>)}
+		<a href={withBase('/llms.txt')}>llms.txt</a>
+		<a href={withBase('/sitemap-index.xml')}>Sitemap</a>
 	</nav>
 </footer>

@@ -9,7 +9,14 @@ type PageMeta = {
 };
 
 export function absoluteUrl(path = '/') {
-	return new URL(path, site.url).toString();
+	if (/^https?:\/\//.test(path)) {
+		return path;
+	}
+
+	const root = site.url.replace(/\/+$/, '');
+	const cleanPath = path.replace(/^\/+/, '');
+
+	return cleanPath ? `${root}/${cleanPath}` : `${root}/`;
 }
 
 export function getMeta(meta: PageMeta = {}) {

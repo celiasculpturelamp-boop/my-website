@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import { withBase } from '../lib/paths';
 import { getMeta } from '../lib/seo';
 
 type Props = {
@@ -22,8 +23,8 @@ const jsonLd = Astro.props.jsonLd;
 <meta name="description" content={meta.description} />
 <meta name="robots" content="index,follow" />
 <link rel="canonical" href={meta.canonical} />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" href="/favicon.ico" />
+<link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+<link rel="icon" href={withBase('/favicon.ico')} />
 <meta property="og:site_name" content={site.name} />
 <meta property="og:title" content={meta.title} />
 <meta property="og:description" content={meta.description} />

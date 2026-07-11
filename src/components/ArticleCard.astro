@@ -8,10 +8,11 @@ type Props = {
 };
 
 const { href, title, description, date, tags = [] } = Astro.props;
+import { withBase } from '../lib/paths';
 ---
 
 <article class="list-card">
-	<a href={href}>
+	<a href={withBase(href)}>
 		<span class="eyebrow">{date.toLocaleDateString('zh-CN')}</span>
 		<h3>{title}</h3>
 		<p>{description}</p>

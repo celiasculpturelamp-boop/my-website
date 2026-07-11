@@ -5,6 +5,7 @@ import BadgeList from '../components/BadgeList.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile, site } from '../data/site';
+import { withBase } from '../lib/paths';
 import { websiteSchema } from '../lib/schema';
 
 const articles = (await getCollection('articles'))
@@ -48,8 +49,8 @@ const editorialIndex = [
 				我关注 AI 时代的个人表达、内容可见性与数字产品体验，把复杂信息整理成清晰、可信、可继续使用的结构。
 			</p>
 			<div class="hero-actions">
-				<a class="button" href="/profile/">查看公开资料</a>
-				<a class="button secondary" href="/writing/">阅读文章</a>
+				<a class="button" href={withBase('/profile/')}>查看公开资料</a>
+				<a class="button secondary" href={withBase('/writing/')}>阅读文章</a>
 			</div>
 			<BadgeList items={site.keywords} />
 		</div>
@@ -57,7 +58,7 @@ const editorialIndex = [
 		<aside class="editorial-index" aria-label="Homepage index">
 			<p class="eyebrow">Index</p>
 			{editorialIndex.map((item) => (
-				<a class="index-link" href={item.href}>
+				<a class="index-link" href={withBase(item.href)}>
 					<span>{item.label}</span>
 					<strong>{item.title}</strong>
 					<small>{item.description}</small>
@@ -134,8 +135,8 @@ const editorialIndex = [
 			<h2>一个可被引用和持续更新的公开身份入口。</h2>
 			<p>{profile.shortBio}</p>
 			<div class="hero-actions">
-				<a class="button" href="/profile/">查看 Profile</a>
-				<a class="button secondary" href="/faq/">查看 FAQ</a>
+				<a class="button" href={withBase('/profile/')}>查看 Profile</a>
+				<a class="button secondary" href={withBase('/faq/')}>查看 FAQ</a>
 			</div>
 		</div>
 		<div class="profile-topics">

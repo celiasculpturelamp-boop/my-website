@@ -8,10 +8,11 @@ type Props = {
 };
 
 const { href, title, description, role, stack = [] } = Astro.props;
+import { withBase } from '../lib/paths';
 ---
 
 <article class="list-card project-card">
-	<a href={href}>
+	<a href={withBase(href)}>
 		<span class="eyebrow">{role}</span>
 		<h3>{title}</h3>
 		<p>{description}</p>
